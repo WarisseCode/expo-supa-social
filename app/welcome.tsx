@@ -25,16 +25,16 @@ const Welcome: FC = () => {
                 <View>
                     <Text style={styles.title}>{'LinkUp!'}</Text>
                     <Text style={styles.punchLine}>
-                        {'Where every thought finds a home and every image tells a story.'}
+                        {'Où chaque pensée trouve un foyer et chaque image raconte une histoire.'}
                     </Text>
                 </View>
 
                 {/** Footer */}
                 <View style={styles.footer}>
-                    <Button buttonStyle={{ marginHorizontal: wp(3) }} onPress={() => {}} title={'Getting Started'} />
+                    <Button buttonStyle={{ marginHorizontal: wp(3) }} onPress={() => {}} title={'Commencer'} />
 
                     <View style={styles.bottomTextContainer}>
-                        <Text style={styles.loginText}>{'Already have an account!'}</Text>
+                        <Text style={styles.loginText}>{'Vous avez déjà un compte !'}</Text>
 
                         <Pressable onPress={() => router.push('/login')}>
                             <Text
@@ -43,7 +43,7 @@ const Welcome: FC = () => {
                                     { color: theme.colors.primary, fontWeight: theme.fonts.semibold },
                                 ]}
                             >
-                                {'Login'}
+                                {'Connexion'}
                             </Text>
                         </Pressable>
                     </View>

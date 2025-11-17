@@ -53,21 +53,21 @@ const SignUp: FC = () => {
 
                 {/** Welcome */}
                 <View>
-                    <Text style={styles.welcomeText}>{"Let's"}</Text>
-                    <Text style={styles.welcomeText}>{'Get Started'}</Text>
+                    <Text style={styles.welcomeText}>{"C'est parti"}</Text>
+                    <Text style={styles.welcomeText}>{'Commencer'}</Text>
                 </View>
 
                 {/** Form */}
                 <View style={styles.form}>
                     <Text style={{ color: theme.colors.text, fontSize: hp(1.5) }}>
-                        {'Please fill the details to create an account'}
+                        {'Veuillez remplir les détails pour créer un compte'}
                     </Text>
 
                     {/** Name */}
                     <TextField
                         icon={<Icon name={'user'} size={26} strokeWidth={1.6} />}
                         onChangeText={(value) => (nameRef.current = value)}
-                        placeholder={'Enter your name'}
+                        placeholder={'Entrez votre nom'}
                     />
 
                     {/** Email */}
@@ -77,7 +77,7 @@ const SignUp: FC = () => {
                         icon={<Icon name={'mail'} size={26} strokeWidth={1.6} />}
                         keyboardType={'email-address'}
                         onChangeText={(value) => (emailRef.current = value)}
-                        placeholder={'Enter your email'}
+                        placeholder={'Entrez votre email'}
                     />
 
                     {/** Password */}
@@ -85,17 +85,17 @@ const SignUp: FC = () => {
                         autoCapitalize={'none'}
                         icon={<Icon name={'lock'} size={26} strokeWidth={1.6} />}
                         onChangeText={(value) => (passwordRef.current = value)}
-                        placeholder={'Enter your password'}
+                        placeholder={'Entrez votre mot de passe'}
                         secureTextEntry
                     />
 
                     {/** Button Submit */}
-                    <Button loading={loading} onPress={onSubmit} title={'Sign Up'} />
+                    <Button loading={loading} onPress={onSubmit} title={"S'inscrire"} />
                 </View>
 
                 {/** Footer */}
                 <View style={styles.footer}>
-                    <Text style={styles.footerText}>{'Already have an account!'}</Text>
+                    <Text style={styles.footerText}>{'Vous avez déjà un compte !'}</Text>
                     <Pressable onPress={() => router.back()}>
                         <Text
                             style={[
@@ -103,7 +103,7 @@ const SignUp: FC = () => {
                                 { color: theme.colors.primary, fontWeight: theme.fonts.semibold },
                             ]}
                         >
-                            {'Login'}
+                            {'Connexion'}
                         </Text>
                     </Pressable>
                 </View>

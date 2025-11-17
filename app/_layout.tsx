@@ -33,14 +33,14 @@ const MainLayout: FC = () => {
             console.log('Session >>:', session?.user);
 
             if (session) {
-                /** Set auth */
-                /** Move to home screen */
+                /** Définir l'authentification */
+                /** Aller à l'écran d'accueil */
                 setAuth?.(session.user as any);
                 updateUserData(session.user, session.user.email);
                 router.replace('/home');
             } else {
-                /** Set auth null */
-                /** Move to welcome screen */
+                /** Définir l'authentification à null */
+                /** Aller à l'écran de bienvenue */
                 setAuth?.(null);
                 router.replace('/welcome');
             }

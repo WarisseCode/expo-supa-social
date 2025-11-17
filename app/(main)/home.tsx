@@ -120,7 +120,7 @@ const Home: FC = () => {
                 </View>
             </View>
 
-            {/** Posts */}
+            {/** Publications */}
             <FlatList
                 ListFooterComponent={
                     hasMore ? (
@@ -129,7 +129,7 @@ const Home: FC = () => {
                         </View>
                     ) : (
                         <View style={{ marginVertical: 30 }}>
-                            <Text style={styles.noPosts}>{'No more posts'}</Text>
+                            <Text style={styles.noPosts}>{'Plus de publications'}</Text>
                         </View>
                     )
                 }

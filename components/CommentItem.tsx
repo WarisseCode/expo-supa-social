@@ -16,9 +16,9 @@ interface CommentItemProps {
 
 const CommentItem: FC<CommentItemProps> = ({ canDelete = false, comment, highlight = false, onDelete }) => {
     const handleDelete = () => {
-        Alert.alert('Confirm', 'Are you sure you want to do this?', [
-            { onPress: () => console.log('Modal cancel'), style: 'cancel', text: 'Cancel' },
-            { onPress: () => onDelete?.(comment), style: 'destructive', text: 'Delete' },
+        Alert.alert('Confirmer', 'Êtes-vous sûr de vouloir faire cela ?', [
+            { onPress: () => console.log('Modal annulé'), style: 'cancel', text: 'Annuler' },
+            { onPress: () => onDelete?.(comment), style: 'destructive', text: 'Supprimer' },
         ]);
     };
 

@@ -65,9 +65,9 @@ const PostCard: FC<PostCardProps> = ({
     const liked = likes.filter((like) => like.userId === currentUser?.id)[0] ? true : false;
 
     const handlePostDelete = () => {
-        Alert.alert('Confirm', 'Are you sure you want to do this?', [
-            { onPress: () => console.log('Modal cancelled'), text: 'Cancel', style: 'cancel' },
-            { onPress: () => onDelete?.(item), text: 'Delete', style: 'destructive' },
+        Alert.alert('Confirmer', 'Êtes-vous sûr de vouloir faire cela ?', [
+            { onPress: () => console.log('Modal annulé'), text: 'Annuler', style: 'cancel' },
+            { onPress: () => onDelete?.(item), text: 'Supprimer', style: 'destructive' },
         ]);
     };
 
@@ -77,7 +77,7 @@ const PostCard: FC<PostCardProps> = ({
 
             let res = await removePostLike(item?.id, currentUser?.id);
             if (!res.success) {
-                Alert.alert('Post', 'Something went wrong!');
+                Alert.alert('Publication', "Quelque chose s'est mal passé !");
             }
         } else {
             let data = { postId: item?.id, userId: currentUser?.id };
@@ -85,7 +85,7 @@ const PostCard: FC<PostCardProps> = ({
 
             let res = await createPostLike(data);
             if (!res.success) {
-                Alert.alert('Post', 'Something went wrong!');
+                Alert.alert('Publication', "Quelque chose s'est mal passé !");
             }
         }
     };
@@ -101,7 +101,7 @@ const PostCard: FC<PostCardProps> = ({
     const onShare = async () => {
         let content: any = { message: stripHtmlTags(item?.body) };
         if (item.file) {
-            /** Download the file then share the local uri */
+            /** Télécharger le fichier puis partager l'uri local */
             setLoading(true);
             let url = await downloadFile(getSupabaseFileUrl(item?.file)?.uri || '');
             setLoading(false);
@@ -118,7 +118,7 @@ const PostCard: FC<PostCardProps> = ({
     return (
         <View style={[styles.container, hasShadow && shadowStyles]}>
             <View style={styles.header}>
-                {/** User info & post time */}
+                {/** Informations utilisateur & heure de publication */}
                 <View style={styles.userInfo}>
                     <Avatar rounded={theme.radius.md} size={hp(4.5)} uri={item.user.image} />
                     <View style={{ gap: 2 }}>
@@ -152,7 +152,7 @@ const PostCard: FC<PostCardProps> = ({
                     )}
                 </View>
 
-                {/** Post Image */}
+                {/** Image de la publication */}
                 {item.file && item.file.includes('postImages') && (
                     <Image
                         contentFit={'cover'}
@@ -162,7 +162,7 @@ const PostCard: FC<PostCardProps> = ({
                     />
                 )}
 
-                {/** Post Video */}
+                {/** Vidéo de la publication */}
                 {item.file && item.file.includes('postVideos') && (
                     <Video
                         isLooping
@@ -173,7 +173,7 @@ const PostCard: FC<PostCardProps> = ({
                     />
                 )}
 
-                {/** Like, comment & share */}
+                {/** J'aime, commentaire & partage */}
                 <View style={styles.footer}>
                     <View style={styles.footerButton}>
                         <TouchableOpacity activeOpacity={0.7} onPress={onLike}>

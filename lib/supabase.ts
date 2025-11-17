@@ -14,11 +14,11 @@ export const supabase = createClient(supabaseUrl, supabaseAnonKey, {
     },
 });
 
-// Tells Supabase Auth to continuously refresh the session automatically
-// if the app is in the foreground. When this is added, you will continue
-// to receive `onAuthStateChange` events with the `TOKEN_REFRESHED` or
-// `SIGNED_OUT` event if the user's session is terminated. This should
-// only be registered once.
+// Indique à Supabase Auth de rafraîchir continuellement la session automatiquement
+// si l'application est au premier plan. Lorsque ceci est ajouté, vous continuerez
+// à recevoir des événements `onAuthStateChange` avec l'événement `TOKEN_REFRESHED` ou
+// `SIGNED_OUT` si la session de l'utilisateur est terminée. Ceci ne doit
+// être enregistré qu'une seule fois.
 AppState.addEventListener('change', (state) => {
     if (state === 'active') {
         supabase.auth.startAutoRefresh();

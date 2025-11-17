@@ -51,13 +51,13 @@ const Login: FC = () => {
 
                 {/** Welcome */}
                 <View>
-                    <Text style={styles.welcomeText}>{'Hey,'}</Text>
-                    <Text style={styles.welcomeText}>{'Welcome Back'}</Text>
+                    <Text style={styles.welcomeText}>{'Salut,'}</Text>
+                    <Text style={styles.welcomeText}>{'Bon retour'}</Text>
                 </View>
 
                 {/** Form */}
                 <View style={styles.form}>
-                    <Text style={{ color: theme.colors.text, fontSize: hp(1.5) }}>{'Please login to continue'}</Text>
+                    <Text style={{ color: theme.colors.text, fontSize: hp(1.5) }}>{'Veuillez vous connecter pour continuer'}</Text>
 
                     {/** Email */}
                     <TextField
@@ -66,27 +66,27 @@ const Login: FC = () => {
                         icon={<Icon name={'mail'} size={26} strokeWidth={1.6} />}
                         keyboardType={'email-address'}
                         onChangeText={(value) => (emailRef.current = value)}
-                        placeholder={'Enter your email'}
+                        placeholder={'Entrez votre email'}
                     />
 
                     {/** Password */}
                     <TextField
                         icon={<Icon name={'lock'} size={26} strokeWidth={1.6} />}
                         onChangeText={(value) => (passwordRef.current = value)}
-                        placeholder={'Enter your password'}
+                        placeholder={'Entrez votre mot de passe'}
                         secureTextEntry
                     />
 
                     {/** Forgot password */}
-                    <Text style={styles.forgotPassword}>{'Forgot Password?'}</Text>
+                    <Text style={styles.forgotPassword}>{'Mot de passe oublié ?'}</Text>
 
                     {/** Button Submit */}
-                    <Button loading={loading} onPress={onSubmit} title={'Login'} />
+                    <Button loading={loading} onPress={onSubmit} title={'Connexion'} />
                 </View>
 
                 {/** Footer */}
                 <View style={styles.footer}>
-                    <Text style={styles.footerText}>{"Don't have an account?"}</Text>
+                    <Text style={styles.footerText}>{"Vous n'avez pas de compte ?"}</Text>
                     <Pressable onPress={() => router.push('/signUp')}>
                         <Text
                             style={[
@@ -94,7 +94,7 @@ const Login: FC = () => {
                                 { color: theme.colors.primary, fontWeight: theme.fonts.semibold },
                             ]}
                         >
-                            {'Sign Up'}
+                            "S'inscrire"
                         </Text>
                     </Pressable>
                 </View>

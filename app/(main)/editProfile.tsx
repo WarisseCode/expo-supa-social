@@ -101,26 +101,26 @@ const EditProfile = () => {
                         </View>
 
                         <Text style={{ color: theme.colors.text, fontSize: hp(1.5) }}>
-                            {'Please fill your profile details'}
+                            {'Veuillez remplir les détails de votre profil'}
                         </Text>
                         <TextField
                             icon={<Icon name={'user'} />}
                             onChangeText={(value) => setUser((prev) => ({ ...prev, name: value }))}
-                            placeholder={'Enter your name'}
+                            placeholder={'Entrez votre nom'}
                             value={user.name}
                         />
 
                         <TextField
                             icon={<Icon name={'call'} />}
                             onChangeText={(value) => setUser((prev) => ({ ...prev, phoneNumber: value }))}
-                            placeholder={'Enter your phone number'}
+                            placeholder={'Entrez votre numéro de téléphone'}
                             value={user.phoneNumber}
                         />
 
                         <TextField
                             icon={<Icon name={'location'} />}
                             onChangeText={(value) => setUser((prev) => ({ ...prev, address: value }))}
-                            placeholder={'Enter your address'}
+                            placeholder={'Entrez votre adresse'}
                             value={user.address}
                         />
 
@@ -128,11 +128,11 @@ const EditProfile = () => {
                             containerStyle={styles.bio}
                             multiline
                             onChangeText={(value) => setUser((prev) => ({ ...prev, bio: value }))}
-                            placeholder={'Enter your bio'}
+                            placeholder={'Entrez votre biographie'}
                             value={user.bio}
                         />
 
-                        <Button loading={loading} onPress={onSubmit} title={'Update'} />
+                        <Button loading={loading} onPress={onSubmit} title={'Mettre à jour'} />
                     </View>
                 </ScrollView>
             </View>

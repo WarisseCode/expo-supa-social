@@ -3,7 +3,7 @@ import { uploadFile } from './imageServices';
 
 export const createOrUpdatePost = async (post: any) => {
     try {
-        /** Upload image */
+        /** Télécharger l'image */
         if (post.file && typeof post.file === 'object') {
             let isImage = post?.file?.type === 'image';
             let folderName = isImage ? 'postImages' : 'postVideos';
@@ -19,14 +19,14 @@ export const createOrUpdatePost = async (post: any) => {
         const { data, error } = await supabase.from('posts').upsert(post).select().single();
 
         if (error) {
-            console.log('Create post error >>:', error);
-            return { msg: 'Could not create your post', success: false };
+            console.log('Erreur de création de publication >>:', error);
+            return { msg: 'Impossible de créer votre publication', success: false };
         }
 
         return { data, success: true };
     } catch (error) {
-        console.log('Create post error >>:', error);
-        return { msg: 'Could not create your post', success: false };
+        console.log('Erreur de création de publication >>:', error);
+        return { msg: 'Impossible de créer votre publication', success: false };
     }
 };
 
@@ -61,8 +61,8 @@ export const fetchPosts = async (limit = 10, userId?: string) => {
             return { data, success: true };
         }
     } catch (error) {
-        console.log('Fetch posts error >>:', error);
-        return { msg: 'Could not fetch the posts', success: false };
+        console.log('Erreur de récupération des publications >>:', error);
+        return { msg: 'Impossible de récupérer les publications', success: false };
     }
 };
 
@@ -76,14 +76,14 @@ export const fetchPostDetails = async (postId: string) => {
             .single();
 
         if (error) {
-            console.log('Fetch post detail error >>:', error);
-            return { msg: 'Could not fetch the post detail', success: false };
+            console.log('Erreur de récupération du détail de la publication >>:', error);
+            return { msg: 'Impossible de récupérer le détail de la publication', success: false };
         }
 
         return { data, success: true };
     } catch (error) {
-        console.log('Fetch post detail error >>:', error);
-        return { msg: 'Could not fetch the post detail', success: false };
+        console.log('Erreur de récupération du détail de la publication >>:', error);
+        return { msg: 'Impossible de récupérer le détail de la publication', success: false };
     }
 };
 
@@ -92,14 +92,14 @@ export const createPostLike = async (postLike: any) => {
         const { data, error } = await supabase.from('postLikes').insert(postLike).select().single();
 
         if (error) {
-            console.log('Post like error >>:', error);
-            return { msg: 'Could not create the post like', success: false };
+            console.log('Erreur de like de publication >>:', error);
+            return { msg: 'Impossible de créer le like de la publication', success: false };
         }
 
         return { data, success: true };
     } catch (error) {
-        console.log('Post like error >>:', error);
-        return { msg: 'Could not create the post like', success: false };
+        console.log('Erreur de like de publication >>:', error);
+        return { msg: 'Impossible de créer le like de la publication', success: false };
     }
 };
 
@@ -108,8 +108,8 @@ export const removePostLike = async (postId: string, userId?: string) => {
         const { error } = await supabase.from('postLikes').delete().eq('userId', userId).eq('postId', postId);
 
         if (error) {
-            console.log('Post like error >>:', error);
-            return { msg: 'Could not remove the post like', success: false };
+            console.log('Erreur de like de publication >>:', error);
+            return { msg: 'Impossible de supprimer le like de la publication', success: false };
         }
 
         return { success: true };
@@ -124,8 +124,8 @@ export const createPostComment = async (comment: any) => {
         const { data, error } = await supabase.from('comments').insert(comment).select().single();
 
         if (error) {
-            console.log('Comment error >>:', error);
-            return { msg: 'Could not create comment', success: false };
+            console.log('Erreur de commentaire >>:', error);
+            return { msg: 'Impossible de créer le commentaire', success: false };
         }
 
         return { data, success: true };
@@ -140,8 +140,8 @@ export const removePostComment = async (commentId: any) => {
         const { error } = await supabase.from('comments').delete().eq('id', commentId);
 
         if (error) {
-            console.log('Comment error >>:', error);
-            return { msg: 'Could not remove the comment', success: false };
+            console.log('Erreur de commentaire >>:', error);
+            return { msg: 'Impossible de supprimer le commentaire', success: false };
         }
 
         return { success: true };
@@ -156,13 +156,13 @@ export const removePost = async (postId: any) => {
         const { error } = await supabase.from('posts').delete().eq('id', postId);
 
         if (error) {
-            console.log('Remove post error >>:', error);
-            return { msg: 'Could not remove the remove post', success: false };
+            console.log('Erreur de suppression de publication >>:', error);
+            return { msg: 'Impossible de supprimer la publication', success: false };
         }
 
         return { success: true };
     } catch (error) {
-        console.log('Remove error >>:', error);
-        return { msg: 'Could not remove the remove post', success: false };
+        console.log('Erreur de suppression >>:', error);
+        return { msg: 'Impossible de supprimer la publication', success: false };
     }
 };

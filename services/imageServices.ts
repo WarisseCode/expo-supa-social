@@ -29,7 +29,7 @@ export const uploadFile = async (folderName: string, fileUri: string, isImage: b
         const fileBase64 = await FileSystem.readAsStringAsync(fileUri, {
             encoding: FileSystem.EncodingType.Base64,
         });
-        let imageData = decode(fileBase64); /** array buffer */
+        let imageData = decode(fileBase64); /** tampon de tableau */
         let { data, error } = await supabase.storage.from('uploads').upload(fileName, imageData, {
             cacheControl: '3600',
             contentType: isImage ? 'image/*' : 'video/*',
@@ -37,16 +37,16 @@ export const uploadFile = async (folderName: string, fileUri: string, isImage: b
         });
 
         if (error) {
-            console.log('File upload error >>:', error);
-            return { msg: 'Could not upload media', success: false };
+            console.log('Erreur de téléchargement de fichier >>:', error);
+            return { msg: 'Impossible de télécharger le média', success: false };
         }
 
-        console.log('Data >>:', data);
+        console.log('Données >>:', data);
 
         return { data: data?.path, success: true };
     } catch (error) {
-        console.log('File upload error >>:', error);
-        return { msg: 'Could not upload media', success: false };
+        console.log('Erreur de téléchargement de fichier >>:', error);
+        return { msg: 'Impossible de télécharger le média', success: false };
     }
 };
 

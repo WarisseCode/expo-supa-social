@@ -187,7 +187,7 @@ const PostDetails: FC = () => {
                     )}
                 </View>
 
-                {/** Comment List */}
+                {/** Liste des commentaires */}
                 <View style={{ gap: 17, marginVertical: 15 }}>
                     {post?.comments?.map((item: any) => (
                         <CommentItem
@@ -200,7 +200,7 @@ const PostDetails: FC = () => {
                     ))}
 
                     {post?.comments?.length === 0 && (
-                        <Text style={{ color: theme.colors.text, marginLeft: 5 }}>{'Be first to comment!'}</Text>
+                        <Text style={{ color: theme.colors.text, marginLeft: 5 }}>{'Soyez le premier à commenter !'}</Text>
                     )}
                 </View>
             </ScrollView>

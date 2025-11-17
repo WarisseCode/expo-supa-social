@@ -1,9 +1,9 @@
 #!/usr/bin/env node
 
 /**
- * This script is used to reset the project to a blank state.
- * It moves the /app directory to /app-example and creates a new /app directory with an index.tsx and _layout.tsx file.
- * You can remove the `reset-project` script from package.json and safely delete this file after running it.
+ * Ce script est utilisé pour réinitialiser le projet à un état vide.
+ * Il déplace le répertoire /app vers /app-example et crée un nouveau répertoire /app avec un fichier index.tsx et _layout.tsx.
+ * Vous pouvez supprimer le script `reset-project` du package.json et supprimer ce fichier en toute sécurité après l'avoir exécuté.
  */
 
 const fs = require('fs');
@@ -44,29 +44,29 @@ export default function RootLayout() {
 
 fs.rename(oldDirPath, newDirPath, (error) => {
     if (error) {
-        return console.error(`Error renaming directory: ${error}`);
+        return console.error(`Erreur lors du renommage du répertoire: ${error}`);
     }
-    console.log('/app moved to /app-example.');
+    console.log('/app déplacé vers /app-example.');
 
     fs.mkdir(newAppDirPath, { recursive: true }, (error) => {
         if (error) {
-            return console.error(`Error creating new app directory: ${error}`);
+            return console.error(`Erreur lors de la création du nouveau répertoire app: ${error}`);
         }
-        console.log('New /app directory created.');
+        console.log('Nouveau répertoire /app créé.');
 
         const indexPath = path.join(newAppDirPath, 'index.tsx');
         fs.writeFile(indexPath, indexContent, (error) => {
             if (error) {
-                return console.error(`Error creating index.tsx: ${error}`);
+                return console.error(`Erreur lors de la création de index.tsx: ${error}`);
             }
-            console.log('app/index.tsx created.');
+            console.log('app/index.tsx créé.');
 
             const layoutPath = path.join(newAppDirPath, '_layout.tsx');
             fs.writeFile(layoutPath, layoutContent, (error) => {
                 if (error) {
-                    return console.error(`Error creating _layout.tsx: ${error}`);
+                    return console.error(`Erreur lors de la création de _layout.tsx: ${error}`);
                 }
-                console.log('app/_layout.tsx created.');
+                console.log('app/_layout.tsx créé.');
             });
         });
     });

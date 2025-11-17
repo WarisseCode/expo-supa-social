@@ -5,14 +5,14 @@ export const createNotification = async (notification: any) => {
         const { data, error } = await supabase.from('notifications').insert(notification).select().single();
 
         if (error) {
-            console.log('Notification error >>:', error);
-            return { msg: 'Could not create the notification', success: false };
+            console.log('Erreur de notification >>:', error);
+            return { msg: 'Impossible de créer la notification', success: false };
         }
 
         return { data, success: true };
     } catch (error) {
-        console.log('Notification error >>:', error);
-        return { msg: 'Could not create the notification', success: false };
+        console.log('Erreur de notification >>:', error);
+        return { msg: 'Impossible de créer la notification', success: false };
     }
 };
 
@@ -25,13 +25,13 @@ export const fetchNotifications = async (receiverId?: string) => {
             .order('created_at', { ascending: false });
 
         if (error) {
-            console.log('Fetch notifications error >>:', error);
-            return { msg: 'Could not fetch the notifications', success: false };
+            console.log('Erreur de récupération des notifications >>:', error);
+            return { msg: 'Impossible de récupérer les notifications', success: false };
         }
 
         return { data, success: true };
     } catch (error) {
-        console.log('Fetch notifications error >>:', error);
-        return { msg: 'Could not fetch the notifications', success: false };
+        console.log('Erreur de récupération des notifications >>:', error);
+        return { msg: 'Impossible de récupérer les notifications', success: false };
     }
 };

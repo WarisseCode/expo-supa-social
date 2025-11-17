@@ -34,7 +34,7 @@ const Notifications: FC = () => {
                     {notifications.map((item) => (
                         <NotificationItem item={item} key={item.id} router={router} />
                     ))}
-                    {notifications.length === 0 && <Text style={styles.noData}>{'No notifications yet'}</Text>}
+                    {notifications.length === 0 && <Text style={styles.noData}>{'Aucune notification pour le moment'}</Text>}
                 </ScrollView>
             </View>
         </ScreenWrapper>

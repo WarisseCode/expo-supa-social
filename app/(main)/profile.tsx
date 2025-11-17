@@ -103,16 +103,16 @@ const Profile: FC = () => {
 
     const handleLogout = () => {
         /** Show confirm modal */
-        Alert.alert('Confirm', 'Are you sure you want to logout?', [
+        Alert.alert('Confirmer', 'Êtes-vous sûr de vouloir vous déconnecter ?', [
             {
-                onPress: () => console.log('Modal cancel'),
+                onPress: () => console.log('Modal annulé'),
                 style: 'cancel',
-                text: 'Cancel',
+                text: 'Annuler',
             },
             {
                 onPress: () => onLogout(),
                 style: 'destructive',
-                text: 'Logout',
+                text: 'Déconnexion',
             },
         ]);
     };
@@ -127,7 +127,7 @@ const Profile: FC = () => {
                         </View>
                     ) : (
                         <View style={{ marginVertical: 30 }}>
-                            <Text style={{ marginVertical: 30 }}>{'No more posts'}</Text>
+                            <Text style={{ marginVertical: 30 }}>{'Plus de publications'}</Text>
                         </View>
                     )
                 }

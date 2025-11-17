@@ -167,9 +167,9 @@ const NewPost: FC = () => {
                         </View>
                     )}
 
-                    {/** Attach */}
+                    {/** Joindre */}
                     <View style={styles.media}>
-                        <Text style={styles.addImageText}>{'Add to your post'}</Text>
+                        <Text style={styles.addImageText}>{'Ajouter à votre publication'}</Text>
                         <Text style={styles.mediaIcons}>
                             <TouchableOpacity activeOpacity={0.7} onPress={() => onPick(true)}>
                                 <Icon color={theme.colors.dark} name={'image'} size={30} />
@@ -181,13 +181,13 @@ const NewPost: FC = () => {
                     </View>
                 </ScrollView>
 
-                {/** Button submit */}
+                {/** Bouton de soumission */}
                 <Button
                     buttonStyle={{ height: hp(6.2) }}
                     hasShadow={false}
                     loading={loading}
                     onPress={onSubmit}
-                    title={post && post?.id ? 'Update' : 'Post'}
+                    title={post && post?.id ? 'Mettre à jour' : 'Publier'}
                 />
             </View>
         </ScreenWrapper>

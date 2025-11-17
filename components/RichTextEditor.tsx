@@ -38,7 +38,7 @@ const RichTextEditor = forwardRef<RichEditor, { onChange: (body: string) => void
                 containerStyle={styles.rich}
                 editorStyle={{ color: theme.colors.text as string, placeholderColor: 'gray' }}
                 onChange={onChange}
-                placeholder={"What's on your mind"}
+                placeholder={"Qu'avez-vous en tête ?"}
                 ref={ref}
             />
         </View>
